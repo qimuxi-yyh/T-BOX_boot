@@ -1,5 +1,7 @@
-# 本地 clangd 项目配置（由 generate_navigation.py 自动生成）
+# 本地 clangd 项目配置（由 .vscode/generate_navigation.py 自动生成）
+# Keil 目标: Template | 芯片: STM32F103C8 | 内核: cortex-m3
 CompileFlags:
+  CompilationDatabase: .
   Add:
     - -Wno-unknown-attributes
     - -Wno-unused-parameter
