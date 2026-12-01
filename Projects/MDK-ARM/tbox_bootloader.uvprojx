@@ -49,7 +49,7 @@
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
           <OutputDirectory>..\..\Output\</OutputDirectory>
-          <OutputName>stm32f103</OutputName>
+          <OutputName>tbox_bootloader</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
@@ -82,7 +82,7 @@
           <AfterMake>
             <RunUserProg1>0</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
+            <UserProg1Name>fromelf --bin --output=..\..\Output\tbox_app.bin ..\..\Output\stm32f103.axf</UserProg1Name>
             <UserProg2Name></UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
@@ -276,7 +276,7 @@
               <OCR_RVCT4>
                 <Type>1</Type>
                 <StartAddress>0x8000000</StartAddress>
-                <Size>0x10000</Size>
+                <Size>0x3000</Size>
               </OCR_RVCT4>
               <OCR_RVCT5>
                 <Type>1</Type>
@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xB</Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\Drivers\CMSIS\Device\ST\STM32F1xx\Include;..\..\Drivers\STM32F1xx_HAL_Driver\Inc;..\..\Drivers\CMSIS\Include;..\..\Drivers;..\..\Users;..\..\Middlewares\FreeRTOS\include;..\..\Middlewares\FreeRTOS\portable\RVDS\ARM_CM3;..\..\Drivers\BSP;..\..\Drivers\SYSTEM;..\..\Middlewares\Shared;..\..\Middlewares\RingBuffer;..\..\App</IncludePath>
+              <IncludePath>..\..\Drivers\CMSIS\Device\ST\STM32F1xx\Include;..\..\Drivers\STM32F1xx_HAL_Driver\Inc;..\..\Drivers\CMSIS\Include;..\..\Drivers;..\..\Drivers\BSP;..\..\Drivers\SYSTEM;..\..\Middlewares\Shared;..\..\Users</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -434,19 +434,9 @@
               <FilePath>..\..\Drivers\BSP\bsp_led.c</FilePath>
             </File>
             <File>
-              <FileName>bsp_uart_dma.c</FileName>
+              <FileName>boot_uart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\Drivers\BSP\bsp_uart_dma.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_oled.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Drivers\BSP\bsp_oled.c</FilePath>
-            </File>
-            <File>
-              <FileName>oled_font.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Drivers\BSP\oled_font.c</FilePath>
+              <FilePath>..\..\Drivers\BSP\boot_uart.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -518,35 +508,15 @@
               <FileType>1</FileType>
               <FilePath>..\..\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_adc.c</FilePath>
             </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Middlewares/FreeRTOS</GroupName>
-          <Files>
             <File>
-              <FileName>list.c</FileName>
+              <FileName>stm32f1xx_hal_flash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\Middlewares\FreeRTOS\list.c</FilePath>
+              <FilePath>..\..\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash.c</FilePath>
             </File>
             <File>
-              <FileName>queue.c</FileName>
+              <FileName>stm32f1xx_hal_flash_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\Middlewares\FreeRTOS\queue.c</FilePath>
-            </File>
-            <File>
-              <FileName>tasks.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Middlewares\FreeRTOS\tasks.c</FilePath>
-            </File>
-            <File>
-              <FileName>port.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Middlewares\FreeRTOS\portable\RVDS\ARM_CM3\port.c</FilePath>
-            </File>
-            <File>
-              <FileName>heap_4.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Middlewares\FreeRTOS\portable\MemMang\heap_4.c</FilePath>
+              <FilePath>..\..\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash_ex.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -567,36 +537,6 @@
               <FileName>tbox_protocol.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\Middlewares\Shared\tbox_protocol.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Middlewares/RingBuffer</GroupName>
-          <Files>
-            <File>
-              <FileName>ring_buffer.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Middlewares\RingBuffer\ring_buffer.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>App</GroupName>
-          <Files>
-            <File>
-              <FileName>task_can.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\App\task_can.c</FilePath>
-            </File>
-            <File>
-              <FileName>task_comm.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\App\task_comm.c</FilePath>
-            </File>
-            <File>
-              <FileName>task_ui.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\App\task_ui.c</FilePath>
             </File>
           </Files>
         </Group>
