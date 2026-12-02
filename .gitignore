@@ -1,19 +1,28 @@
-# Keil build outputs and per-user settings
-/Output/
-/Projects/MDK-ARM/Objects/
-/Projects/MDK-ARM/Listings/
-*.uvguix.*
-*.uvoptx
-
-# Generated editor files
-/.cache/
-/compile_commands.json
-/.vscode/c_cpp_properties.json
-/.vscode/settings.json
-/.vscode/verify_report.json
-/Projects/MDK-ARM/.vscode/
-*.log
+# Keil MDK 编译产物与临时文件
+Output/
+Output_Boot/
+Projects/MDK-ARM/Objects/
+Projects/MDK-ARM/Listings/
+Projects/MDK-ARM/DebugConfig/
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+*.htm
+*.lnp
+*.map
+*.lst
+*.dep
+*.iex
+*.sct
 *.bak
+*.scvd
 
-# Local deployment credentials
-.env
+# Keil 个人窗口布局缓存（不同电脑会冲突，不提交）
+*.uvguix.*
+
+# VS Code / clangd 本地缓存与生成的编译数据库
+.cache/
+compile_commands.json
