@@ -21,6 +21,8 @@ int main(void)
     Boot_ReqPin_Init();
     Boot_Uart1_Init(115200);
 
+    bool force_boot = Boot_IsReqPinActive();
+
     printf("\r\n==============================================\r\n");
     printf("   STM32F103 T-Box Bootloader (Step 5.2)\r\n");
     printf("   Build: %s %s | Core: %u MHz\r\n",
@@ -28,13 +30,16 @@ int main(void)
     printf("   BOOT_REQ (PB0) = %s\r\n", Boot_IsReqPinActive() ? "ACTIVE (LOW)" : "IDLE (HIGH)");
     printf("==============================================\r\n");
 
+    /* 1. 尝试校验并跳转 App（若满足条件，此函数不会返回） */
+    Boot_Jump_TryApp(force_boot);
+
+    /* 2. 未跳转则留在 IAP 升级/恢复模式 */
+
     static TBox_Parser_t s_parser;
     static TBox_Frame_t  s_rx_frame;
-    static uint8_t       s_tx_buf[64];
     TBox_Parser_Init(&s_parser);
 
     uint32_t last_led_tick = HAL_GetTick();
-    uint8_t  tx_seq = 0;
     uint8_t  rx_byte = 0;
 
     printf("[BOOT] Waiting for IAP commands on USART1...\r\n");
@@ -53,21 +58,7 @@ int main(void)
         {
             if (TBox_Parser_Feed(&s_parser, rx_byte, &s_rx_frame))
             {
-                if (s_rx_frame.cmd == CMD_OTA_HELLO)
-                {
-                    Ota_AckPayload_t ack = {0};
-                    ack.req_cmd        = CMD_OTA_HELLO;
-                    ack.req_seq        = s_rx_frame.seq;
-                    ack.status         = OTA_ACK_OK;
-                    ack.session_id     = 0;
-                    ack.next_offset    = 0;
-                    ack.boot_proto_ver = OTA_BOOT_PROTO_VER;
-
-                    uint16_t tx_len = TBox_Encode(CMD_OTA_ACK, tx_seq++, &ack,
-                                                  sizeof(ack), s_tx_buf, sizeof(s_tx_buf));
-                    Boot_Uart1_SendBuf(s_tx_buf, tx_len);
-                    printf("[BOOT] RX OTA_HELLO (seq=%u) -> Replied OTA_ACK\r\n", s_rx_frame.seq);
-                }
+                Boot_IAP_HandleFrame(&s_rx_frame);
             }
         }
     }
